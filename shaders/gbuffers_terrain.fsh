@@ -11,7 +11,13 @@ uniform sampler2D texture;
 
 uniform float sunAngle;
 uniform vec3 shadowLightPosition;
+uniform float fogStart;
+uniform float fogEnd;
+uniform vec3 fogColor;
+uniform float far;
+uniform float rainStrength;
 
+varying vec3 viewPos_v3;
 varying vec2 lmcoord;
 varying vec2 texcoord;
 varying vec4 glcolor;
@@ -91,11 +97,19 @@ void main() {
 			torch_color * lm.x
 			+
 			//texture2D(lightmap,lm).y * lm.y
-			lightDot*vec3(1.)
+			lightDot
 			);
+		
+
+
 	#endif
 
 	color.rgb=make_gray(color.rgb,TERRAIN_GRAY_AMOUNT);
+	float fog_amount = clamp((length(viewPos_v3)-FOG_START)/(FOG_END-FOG_START),0.0,FOG_MAX);
+		float border_fog_amount = clamp((length(viewPos_v3)-BORDER_FOG_START*far)/((1.0-BORDER_FOG_START)*far),0.0,1.0);
+		fog_amount = max(fog_amount,border_fog_amount);
+		fog_amount = clamp(fog_amount*(1.0+rainStrength),0.0,1.0);
+		color.rgb = mix(color.rgb,fogColor.rgb,fog_amount);
 /* DRAWBUFFERS:0 */
 	gl_FragData[0] = color; //gcolor
 }
