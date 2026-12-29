@@ -22,7 +22,8 @@ const bool shadowtex1Nearest = true;
 //only using this include for shadowMapResolution,
 //since that has to be declared in the fragment stage in order to do anything.
 #include "/distort.glsl"
-
+#include "/settings.glsl"
+#include "/lib/color_adjustments.glsl"
 void main() {
 	vec4 color = texture2D(texture, texcoord) * glcolor;
 	vec2 lm = lmcoord;
@@ -60,7 +61,7 @@ void main() {
 		}
 	}
 	color *= texture2D(lightmap, lm);
-
+	color.rgb=make_gray(color.rgb,TERRAIN_GRAY_AMOUNT);
 /* DRAWBUFFERS:0 */
 	gl_FragData[0] = color; //gcolor
 }

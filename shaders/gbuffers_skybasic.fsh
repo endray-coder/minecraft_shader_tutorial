@@ -10,7 +10,7 @@ uniform vec3 skyColor;
 varying vec4 starData; //rgb = star color, a = flag for weather or not this pixel is a star.
 
 const float sunPathRotation = 30.0;
-
+#include "/settings.glsl"
 float fogify(float x, float w) {
 	return w / (x * x + w);
 }
@@ -30,6 +30,9 @@ void main() {
 		pos = gbufferProjectionInverse * pos;
 		color = calcSkyColor(normalize(pos.xyz));
 	}
+	#if BLACK_SKY == 1
+	color = vec3(0.);
+	#endif
 
 /* DRAWBUFFERS:0 */
 	gl_FragData[0] = vec4(color, 1.0); //gcolor

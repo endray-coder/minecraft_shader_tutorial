@@ -13,7 +13,8 @@ varying vec2 lmcoord;
 varying vec2 texcoord;
 varying vec4 glcolor;
 varying vec4 shadowPos;
-
+//#后面不能有空格，否则include失败，而且还不会报错
+#include "/settings.glsl"
 //fix artifacts when colored shadows are enabled
 const bool shadowcolor0Nearest = true;
 const bool shadowtex0Nearest = true;
@@ -56,6 +57,10 @@ void main() {
 		}
 	}
 	color *= texture2D(lightmap, lm);
+	#if RED_ENTITIES == 1
+		color.rgb= vec3(1.0,0.,0.);
+	#endif
+	
 
 /* DRAWBUFFERS:0 */
 	gl_FragData[0] = color; //gcolor
