@@ -7,6 +7,10 @@ uniform mat4 gbufferModelViewInverse;
 uniform mat4 shadowModelView;
 uniform mat4 shadowProjection;
 uniform vec3 shadowLightPosition;
+uniform int worldTime;
+uniform vec3 cameraPosition;
+
+in vec2 mc_midTexCoord;
 
 varying vec2 lmcoord;
 varying vec2 texcoord;
@@ -16,6 +20,7 @@ varying vec3 normals_face;
 varying vec3 viewPos_v3;
 
 #include "/distort.glsl"
+#include "/settings.glsl"
 
 void main() {
 	texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
@@ -32,6 +37,22 @@ void main() {
 
 	vec4 viewPos = gl_ModelViewMatrix * gl_Vertex;
 	viewPos_v3 = viewPos.xyz;
+	#ifdef WAVING_PLANT
+		if (mc_Entity.x == 10001.0){
+			vec4 world_pos = gbufferModelViewInverse * vec4 (viewPos.xyz,1.0);
+			world_pos.xyz += cameraPosition;
+			world_pos.xyz += sin(worldTime*.05)*.1+sin(worldTime*.15)*.1;
+			viewPos = gbufferModelView* vec4(world_pos.xyz-cameraPosition,1.0);
+		}
+		if (mc_Entity.x == 10002.0){
+			if (texcoord.y < mc_midTexCoord.y){
+				vec4 world_pos = gbufferModelViewInverse * vec4 (viewPos.xyz,1.0);
+				world_pos.xyz += cameraPosition;
+				world_pos.xyz += sin(worldTime*.05)*.1+sin(worldTime*.07)*0.05;
+				viewPos = gbufferModelView* vec4(world_pos.xyz-cameraPosition,1.0);
+			}
+		}
+	#endif
 	if (lightDot > 0.0) { //vertex is facing towards the sun
 		vec4 playerPos = gbufferModelViewInverse * viewPos;
 		shadowPos = shadowProjection * (shadowModelView * playerPos); //convert to shadow ndc space.
@@ -54,4 +75,7 @@ void main() {
 	}
 	shadowPos.w = lightDot;
 	gl_Position = gl_ProjectionMatrix * viewPos;
+
+	
+
 }

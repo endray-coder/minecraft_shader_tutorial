@@ -99,12 +99,10 @@ void main() {
 			//texture2D(lightmap,lm).y * lm.y
 			lightDot
 			);
-		
-
-
 	#endif
 
 	color.rgb=make_gray(color.rgb,TERRAIN_GRAY_AMOUNT);
+
 	float fog_amount = clamp((length(viewPos_v3)-FOG_START)/(FOG_END-FOG_START),0.0,FOG_MAX);
 		float border_fog_amount = clamp((length(viewPos_v3)-BORDER_FOG_START*far)/((1.0-BORDER_FOG_START)*far),0.0,1.0);
 		fog_amount = max(fog_amount,border_fog_amount);

@@ -19,3 +19,5 @@
 #define FOG_END 100//[100 200 300 400 500]
 #define FOG_MAX 1.0//[0.0 .2 .4 .6 .8 1.0]
 #define BORDER_FOG_START 0.75//[0 0.75 .8 .85 .9]
+
+#define WAVING_PLANT
